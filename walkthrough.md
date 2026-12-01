@@ -1,5 +1,10 @@
 # Walkthrough
 
+## 2026-12-02 — Minimums and additional days in calendar days (branch `ra12009-fixes`)
+
+- Same change as the Bidding Document Builder and GoodsAndServicesV6 (owner, after post-qualification looked stuck at its maximum in the Goods scheduler): each activity's minimum and additional days are calendar days, moved to the next working day (IRR 67.3). The minimums are unchanged; the additional days still come after the IRR floors. README wording updated.
+- **Verified:** this code run in Node gives the same dates as the Bidding Document Builder for 1,825 schedules (every 2026 start date × 5 sets of additional days, TUP non-working dates): 0 differences. The page loads with no errors.
+
 ## 2026-11-17 — The schedule stops at each RA 12009 maximum (branch `ra12009-fixes`)
 
 - **Owner's direction:** the scheduler is dynamic up to each legal maximum and strict at it. Periods count calendar days, weekends and holidays included. When a maximum is reached, the additional days stop, with a short note citing the section. IRR 63.8: post-qualification takes 12 CD, and the HoPE may extend it to 30 CD in all for Consulting Services.

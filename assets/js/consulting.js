@@ -228,11 +228,13 @@ function calculate(p, hold = true) {
     const i = p.startActivity + o,
       // The starting activity falls on the start date; the rest count on from it.
       extra = o === 0 ? 0 : Number(p.adjustments[i] || 0);
-    let d = o === 0 ? new Date(current) : addWorking(current, a.min);
+    // Minimum and additional days are calendar days; the additional ones come after the
+    // IRR floor, so the floor never swallows them.
+    let d = o === 0 ? new Date(current) : nextWorking(addCalendar(current, a.min));
     const f = floors[i];
     if (o > 0 && f && computed[f[0]])
       d = new Date(Math.max(d, nextWorking(addCalendar(computed[f[0]], f[1]))));
-    d = nextWorking(addWorking(d, extra));
+    d = nextWorking(addCalendar(d, extra));
     if (o > 0 && hold) d = held(i, d, computed);
     computed[i] = d;
     current = new Date(d);

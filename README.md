@@ -65,7 +65,7 @@ The landing page (`index.html`) is the entry point for a small suite of TUP Mani
 
 - Automatic procurement timeline generation
 - Multiple starting activity options
-- Working-day computation
+- Calendar-day computation (a date that falls on a day off moves to the next working day, IRR 67.3)
 - Automatic schedule recalculation
 
 ---
@@ -94,7 +94,7 @@ Implements scheduling rules including:
 
 ## 🔄 Dynamic Schedule Adjustment
 
-Users may add additional working days for every procurement activity.
+Users may add calendar days to every procurement activity, up to its RA 12009 maximum.
 
 Whenever adjustments are made, the application automatically:
 
@@ -212,7 +212,7 @@ Add Holidays (Optional)
 Generate Schedule
           │
           ▼
-Adjust Working Days
+Adjust Days
           │
           ▼
 Rule Validation
@@ -292,7 +292,7 @@ Recommended:
 5. Select the Start Date.
 6. Add holidays if necessary.
 7. Click **Add project schedule**.
-8. Adjust working days if needed.
+8. Add days to an activity if needed.
 9. Print or Export to PDF.
 
 ---
