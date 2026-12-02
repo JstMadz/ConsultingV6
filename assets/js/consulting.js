@@ -275,6 +275,10 @@ function withDeadlineLinked(rows) {
     d: previousWorking(addCalendar(deadline.d, -days)),
     derived: true,
   }));
+  // The bulletin answers the clarifications, so they close at least a working day before it,
+  // even when a holiday cluster pulls both back to the same day.
+  const [clarification, bulletin] = linked;
+  if (clarification.d >= bulletin.d) clarification.d = previousWorking(addCalendar(bulletin.d, -1));
   return [...rows.slice(0, prebidAt + 1), ...linked, ...rows.slice(prebidAt + 1)];
 }
 // RA 12009 IRR periods, checked on the computed dates (the same checks as the Bidding

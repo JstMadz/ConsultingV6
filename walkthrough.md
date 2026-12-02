@@ -1,5 +1,10 @@
 # Walkthrough
 
+## 2026-12-02 — Clarifications close before the bulletin (branch `ra12009-fixes`)
+
+- Same change as the Bidding Document Builder and GoodsAndServicesV6: when a holiday cluster pulls the last day of clarification and the bid bulletin (counted back 10 and 7 CD from the deadline) to the same day, the clarifications now close a working day before the bulletin, which answers them.
+- **Verified:** run in Node, the same dates as the Bidding Document Builder, every row in order (the derived rows included), for 2,190 schedules, 0 differences; the page loads with no errors.
+
 ## 2026-12-02 — Minimums and additional days in calendar days (branch `ra12009-fixes`)
 
 - Same change as the Bidding Document Builder and GoodsAndServicesV6 (owner, after post-qualification looked stuck at its maximum in the Goods scheduler): each activity's minimum and additional days are calendar days, moved to the next working day (IRR 67.3). The minimums are unchanged; the additional days still come after the IRR floors. README wording updated.
